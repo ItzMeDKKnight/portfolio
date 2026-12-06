@@ -14,13 +14,19 @@ export function createProjectCard(project: Project): HTMLElement {
     project.liveUrl && externalLink(project.liveUrl, ["View ", svgIcon(arrowUpRightIcon)]),
   ]);
 
-  const card = el("article", { class: "project-card", tabindex: 0, "aria-label": project.name }, [
+  const cardClass = project.featured ? "project-card project-card--featured" : "project-card";
+
+  const card = el("article", { class: cardClass, id: project.id, tabindex: 0, "aria-label": project.name }, [
     el("div", { class: "card-cover" }, [
       el("img", { src: project.cover, alt: `${project.name} cover`, loading: "lazy", decoding: "async" }),
     ]),
+    project.ribbon && el("span", { class: "card-ribbon" }, [project.ribbon]),
     el("div", { class: "card-overlay" }, [
       el("div", { class: "card-info" }, [
-        el("h3", {}, [project.name]),
+        el("div", { class: "card-title" }, [
+          el("h3", {}, [project.name]),
+          project.stat && el("p", { class: "card-stat" }, [project.stat]),
+        ]),
         el(
           "div",
           { class: "card-tags" },

@@ -58,6 +58,14 @@ export interface Project {
   description: string;
   repoUrl?: string;
   liveUrl?: string;
+  /** Anchor id for the card, so other parts of the page can link to it (e.g. "project-evolve") */
+  id?: string;
+  /** Featured cards span the full width of the grid and get a gold accent */
+  featured?: boolean;
+  /** Short label pinned on the cover, always visible (e.g. "Winner") */
+  ribbon?: string;
+  /** One-line headline figure shown on the card face (e.g. "~8,000 tok/s") */
+  stat?: string;
 }
 
 export interface SkillGroup {
@@ -84,6 +92,10 @@ export interface Achievement {
   icon: string;
   /** CSS colour used for the icon tile glow */
   tint: string;
+  /** Highlighted cards span the full row with a permanent glow */
+  highlight?: boolean;
+  /** Optional link shown under the detail, e.g. to the related project */
+  link?: { href: string; label: string };
 }
 
 export interface TechIcon {

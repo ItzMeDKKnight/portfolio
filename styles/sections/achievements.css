@@ -8,14 +8,16 @@
   margin-bottom: 44px;
 }
 
+/* Flex (not grid) so a full-row highlighted card doesn't stop the others from sharing the row evenly */
 .achievement-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
 .achievement-card {
   --tint: var(--accent);
+  flex: 1 1 300px;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -70,4 +72,41 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
+}
+
+/* Highlighted card (a win): full row, permanent gold glow */
+.achievement-card--highlight {
+  flex-basis: 100%;
+  padding: 28px 30px;
+  border-color: color-mix(in srgb, var(--tint) 45%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tint) 16%, var(--surface)), var(--surface) 70%);
+  box-shadow: 0 16px 50px -30px var(--tint);
+}
+
+.achievement-card--highlight .achievement-icon {
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+}
+
+.achievement-card--highlight .achievement-text h3 {
+  font-size: 1.25rem;
+}
+
+.achievement-card--highlight .achievement-year {
+  border-color: color-mix(in srgb, var(--tint) 55%, transparent);
+  color: var(--tint);
+}
+
+.achievement-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tint);
+}
+
+.achievement-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

@@ -10,6 +10,19 @@ export const PROJECTS_VISIBLE = 6;
 
 export const projects: Project[] = [
   {
+    name: "Evolve",
+    cover: "assets/images/projects/evolve-cover.svg",
+    tags: ["AI Design Tool", "Buildathon Winner"],
+    stack: ["javascript", "nodejs", "html", "css"],
+    description:
+      "Design by selection. Type a rough idea and four complete web pages, in Minimal, Playful, Brutalist and Corporate styles, stream into a 2x2 grid in about a second at ~8,000 tokens/sec on Cerebras inference. Pick the one you like, describe a change, and it breeds four new variations of itself. Winner of the Cerebras x OpenAI Buildathon (Dec 2026).",
+    repoUrl: `${GITHUB}/Evolve`,
+    id: "project-evolve",
+    featured: true,
+    ribbon: "🏆 Winner · Cerebras x OpenAI Buildathon",
+    stat: "4 designs in ~1s · ~8,000 tok/s",
+  },
+  {
     name: "J.A.R.V.I.S.",
     cover: "assets/images/projects/jarvis-cover.svg",
     tags: ["AI Voice Assistant", "Bilingual"],

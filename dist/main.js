@@ -3,6 +3,15 @@
   // src/data/achievements.ts
   var achievements = [
     {
+      title: "Winner \u2014 Cerebras x OpenAI Buildathon",
+      detail: "Built Evolve, an AI design tool that turns a one-line idea into four live web page designs in about a second.",
+      year: "Dec 2026",
+      icon: "\u{1F947}",
+      tint: "#f5b942",
+      highlight: true,
+      link: { href: "#project-evolve", label: "See the project \u2192" }
+    },
+    {
       title: "Hackathon Finalist",
       detail: "Google Developer Groups on Campus Hackathon",
       year: "2026",
@@ -41,11 +50,13 @@
   function renderAchievementsSection() {
     const list = mustFind("#achievement-list");
     for (const item of achievements) {
-      const card = el("article", { class: "achievement-card" }, [
+      const cardClass = item.highlight ? "achievement-card achievement-card--highlight" : "achievement-card";
+      const card = el("article", { class: cardClass }, [
         el("span", { class: "achievement-icon", "aria-hidden": "true" }, [item.icon]),
         el("div", { class: "achievement-text" }, [
           el("h3", {}, [item.title]),
-          el("p", {}, [item.detail])
+          el("p", {}, [item.detail]),
+          item.link && el("a", { class: "achievement-link", href: item.link.href }, [item.link.label])
         ]),
         el("span", { class: "achievement-year" }, [item.year])
       ]);
@@ -60,7 +71,7 @@
     title: "Full Stack Developer",
     tagline: "I rarely leave an idea as just an idea.",
     bio: [
-      "I'm Ansh, a full stack developer who turns ideas into products people actually use, from privacy-first desktop tools to AI voice assistants and computer-vision games.",
+      "I'm Ansh, a full stack developer who turns ideas into products people actually use, from privacy-first desktop tools to AI voice assistants and computer-vision games. Most recently, I built Evolve, an AI design tool that won the Cerebras x OpenAI Buildathon.",
       "I care about the whole journey: clean interfaces up front, reliable systems behind them, and code that stays easy to grow. Right now I'm sharpening Java, DSA, system design and DevOps."
     ],
     githubUrl: "https://github.com/ItzMeDKKnight",
@@ -237,13 +248,18 @@
       project.repoUrl && externalLink(project.repoUrl, [svgIcon(githubIcon), " Code"]),
       project.liveUrl && externalLink(project.liveUrl, ["View ", svgIcon(arrowUpRightIcon)])
     ]);
-    const card = el("article", { class: "project-card", tabindex: 0, "aria-label": project.name }, [
+    const cardClass = project.featured ? "project-card project-card--featured" : "project-card";
+    const card = el("article", { class: cardClass, id: project.id, tabindex: 0, "aria-label": project.name }, [
       el("div", { class: "card-cover" }, [
         el("img", { src: project.cover, alt: `${project.name} cover`, loading: "lazy", decoding: "async" })
       ]),
+      project.ribbon && el("span", { class: "card-ribbon" }, [project.ribbon]),
       el("div", { class: "card-overlay" }, [
         el("div", { class: "card-info" }, [
-          el("h3", {}, [project.name]),
+          el("div", { class: "card-title" }, [
+            el("h3", {}, [project.name]),
+            project.stat && el("p", { class: "card-stat" }, [project.stat])
+          ]),
           el(
             "div",
             { class: "card-tags" },
@@ -281,6 +297,18 @@
   var GITHUB = "https://github.com/ItzMeDKKnight";
   var PROJECTS_VISIBLE = 6;
   var projects = [
+    {
+      name: "Evolve",
+      cover: "assets/images/projects/evolve-cover.svg",
+      tags: ["AI Design Tool", "Buildathon Winner"],
+      stack: ["javascript", "nodejs", "html", "css"],
+      description: "Design by selection. Type a rough idea and four complete web pages, in Minimal, Playful, Brutalist and Corporate styles, stream into a 2x2 grid in about a second at ~8,000 tokens/sec on Cerebras inference. Pick the one you like, describe a change, and it breeds four new variations of itself. Winner of the Cerebras x OpenAI Buildathon (Dec 2026).",
+      repoUrl: `${GITHUB}/Evolve`,
+      id: "project-evolve",
+      featured: true,
+      ribbon: "\u{1F3C6} Winner \xB7 Cerebras x OpenAI Buildathon",
+      stat: "4 designs in ~1s \xB7 ~8,000 tok/s"
+    },
     {
       name: "J.A.R.V.I.S.",
       cover: "assets/images/projects/jarvis-cover.svg",

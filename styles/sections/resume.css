@@ -48,6 +48,12 @@
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 65%);
 }
 
+/* Gold variant for the win */
+.resume-facts .resume-fact--gold {
+  border-color: color-mix(in srgb, var(--gold) 40%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 10%, var(--surface)), var(--surface) 65%);
+}
+
 .resume-facts strong {
   font-family: var(--font-display);
   font-size: 1.05rem;

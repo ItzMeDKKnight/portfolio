@@ -5,11 +5,13 @@ import { el, mustFind } from "../utils/dom";
 export function renderAchievementsSection(): void {
   const list = mustFind("#achievement-list");
   for (const item of achievements) {
-    const card = el("article", { class: "achievement-card" }, [
+    const cardClass = item.highlight ? "achievement-card achievement-card--highlight" : "achievement-card";
+    const card = el("article", { class: cardClass }, [
       el("span", { class: "achievement-icon", "aria-hidden": "true" }, [item.icon]),
       el("div", { class: "achievement-text" }, [
         el("h3", {}, [item.title]),
         el("p", {}, [item.detail]),
+        item.link && el("a", { class: "achievement-link", href: item.link.href }, [item.link.label]),
       ]),
       el("span", { class: "achievement-year" }, [item.year]),
     ]);

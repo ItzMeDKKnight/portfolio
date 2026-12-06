@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <!-- Placeholder cover: four generated page designs in a 2x2 grid, one chosen to evolve -->
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="45%" r="80%">
+      <stop offset="0" stop-color="#2a1608"/>
+      <stop offset="0.6" stop-color="#110a06"/>
+      <stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb35c"/>
+      <stop offset="1" stop-color="#f05a28"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="880" cy="375" r="310" fill="#f05a28" opacity="0.07"/>
+
+  <!-- 2x2 grid of designs -->
+  <g filter="url(#shadow)">
+    <!-- Minimal -->
+    <g transform="translate(640 120)">
+      <rect width="230" height="240" rx="14" fill="#f5f3ef"/>
+      <rect x="22" y="26" width="70" height="8" rx="4" fill="#c8c2b8"/>
+      <rect x="22" y="70" width="150" height="16" rx="4" fill="#2b2b2b"/>
+      <rect x="22" y="96" width="120" height="16" rx="4" fill="#2b2b2b"/>
+      <rect x="22" y="132" width="186" height="7" rx="3.5" fill="#d9d4cc"/>
+      <rect x="22" y="148" width="160" height="7" rx="3.5" fill="#d9d4cc"/>
+      <rect x="22" y="186" width="74" height="26" rx="13" fill="#2b2b2b"/>
+    </g>
+    <!-- Playful -->
+    <g transform="translate(890 120)">
+      <rect width="230" height="240" rx="14" fill="#ffd8e6"/>
+      <circle cx="180" cy="62" r="34" fill="#ff7aa8"/>
+      <circle cx="150" cy="96" r="18" fill="#7ad7ff"/>
+      <rect x="22" y="40" width="96" height="16" rx="8" fill="#5b2a86"/>
+      <rect x="22" y="64" width="72" height="16" rx="8" fill="#5b2a86"/>
+      <rect x="22" y="138" width="186" height="7" rx="3.5" fill="#f3a6c4"/>
+      <rect x="22" y="154" width="150" height="7" rx="3.5" fill="#f3a6c4"/>
+      <rect x="22" y="186" width="90" height="28" rx="14" fill="#ffcf3f"/>
+    </g>
+    <!-- Brutalist (chosen) -->
+    <g transform="translate(640 380)">
+      <rect x="-8" y="-8" width="246" height="256" rx="20" fill="none" stroke="url(#accent)" stroke-width="5" filter="url(#glow)"/>
+      <rect width="230" height="240" rx="14" fill="#f2ff3d"/>
+      <rect x="18" y="22" width="194" height="46" fill="#111"/>
+      <rect x="18" y="84" width="120" height="12" fill="#111"/>
+      <rect x="18" y="104" width="170" height="12" fill="#111"/>
+      <rect x="18" y="140" width="92" height="76" fill="none" stroke="#111" stroke-width="5"/>
+      <rect x="122" y="140" width="90" height="76" fill="#111"/>
+    </g>
+    <!-- Corporate -->
+    <g transform="translate(890 380)">
+      <rect width="230" height="240" rx="14" fill="#eef3fb"/>
+      <rect width="230" height="38" rx="14" fill="#1f4fa8"/>
+      <rect y="24" width="230" height="14" fill="#1f4fa8"/>
+      <rect x="22" y="60" width="140" height="13" rx="3" fill="#1b2a44"/>
+      <rect x="22" y="84" width="186" height="7" rx="3.5" fill="#c3cfe2"/>
+      <rect x="22" y="120" width="56" height="62" rx="6" fill="#d6e1f3"/>
+      <rect x="87" y="120" width="56" height="62" rx="6" fill="#d6e1f3"/>
+      <rect x="152" y="120" width="56" height="62" rx="6" fill="#d6e1f3"/>
+      <rect x="22" y="198" width="80" height="22" rx="5" fill="#1f4fa8"/>
+    </g>
+  </g>
+
+  <!-- "Evolve this" badge on the chosen tile -->
+  <g transform="translate(700 600)">
+    <rect width="112" height="34" rx="17" fill="url(#accent)"/>
+    <text x="56" y="23" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#1a0b03" text-anchor="middle">Evolve this</text>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#fff4ea">
+    <text x="80" y="300" font-size="96" font-weight="700" letter-spacing="10">EVOLVE</text>
+    <text x="84" y="356" font-size="26" fill="#ffb35c" letter-spacing="6">DESIGN BY SELECTION</text>
+    <g font-size="20" fill="#c9b6a6" letter-spacing="2">
+      <text x="84" y="440">&gt; 4 live page designs in ~1s</text>
+      <text x="84" y="476">&gt; ~8,000 tokens/sec on Cerebras</text>
+    </g>
+    <rect x="84" y="510" width="64" height="9" rx="4.5" fill="url(#accent)"/>
+  </g>
+</svg>

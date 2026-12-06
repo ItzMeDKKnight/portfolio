@@ -35,6 +35,41 @@
   padding-top: 80px;
 }
 
+/* Gold "Winner" pill above the name; links to the featured project */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: var(--gold-soft);
+  backdrop-filter: blur(6px);
+  max-width: 100%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  box-shadow: 0 0 24px -8px var(--gold-glow);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s var(--ease);
+}
+
+@media (max-width: 480px) {
+  .hero-badge {
+    padding: 7px 14px;
+    font-size: 0.74rem;
+  }
+}
+
+.hero-badge:hover {
+  background: rgba(245, 185, 66, 0.24);
+  box-shadow: 0 0 30px -6px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
 .hero-name {
   margin-bottom: 22px;
   font-size: 0.95rem;
